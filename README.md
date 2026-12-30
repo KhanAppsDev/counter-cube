@@ -1,0 +1,23 @@
+# Counter Cube: the movie
+
+Plays the full edit history of [Counter Cube](https://cubecobra.com/cube/list/cube-of-counters) as a movie. Cards fly into and out of a deck box, and the two theme wheels update as it goes.
+
+## How it stays up to date
+
+A GitHub Action reads the cube's history from CubeCobra every 6 hours and republishes the site. New edits show up at the end of the movie. To update right away, open **Actions**, choose **Update the movie**, and press **Run workflow**.
+
+GitHub pauses scheduled runs after 60 days with no commits in a repo. If that happens, press **Enable workflow** on the same page.
+
+## What you can change
+
+Everything is in `config.json`:
+
+- `cubeId`: which cube to read.
+- `moments`: the captions. Each one has a time (UTC), what happened (`text`) and the reason (`why`). The movie pauses long enough to read each one.
+- `layouts`: which theme sits in which three colors. The first entry is the single wheel from when the cube had five themes. If a theme moves, add another entry with the date it moved, and the movie shows the move.
+- `tagsFrom` and `earlyTags`: the first cards had no tags for a few hours. The movie gives them the tags they got later, so the wheel moves from the start.
+- `themes`: names and icons. The key must match the tag on CubeCobra without its emoji.
+
+## First setup
+
+In **Settings > Pages**, set the source to **GitHub Actions**.

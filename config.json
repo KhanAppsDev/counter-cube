@@ -1,0 +1,388 @@
+{
+  "cubeId": "5904be06-69c9-4f64-95f8-4e8f0d3bfe98",
+  "title": "Counter Cube",
+  "cubeUrl": "https://cubecobra.com/cube/list/cube-of-counters",
+  "themes": {
+    "saga": {
+      "name": "Saga",
+      "icon": "📜"
+    },
+    "time": {
+      "name": "Time",
+      "icon": "⏳"
+    },
+    "-1/-1": {
+      "name": "-1/-1",
+      "icon": "⛔"
+    },
+    "oil": {
+      "name": "Oil",
+      "icon": "🔥"
+    },
+    "energy": {
+      "name": "Energy",
+      "icon": "🔋"
+    },
+    "charge": {
+      "name": "Charge",
+      "icon": "⚡"
+    },
+    "stun": {
+      "name": "Stun",
+      "icon": "💤"
+    },
+    "quest": {
+      "name": "Quest",
+      "icon": "🧭"
+    },
+    "rad": {
+      "name": "Rad",
+      "icon": "☢️"
+    },
+    "keywords": {
+      "name": "Keywords",
+      "icon": "🔑"
+    }
+  },
+  "layouts": [
+    {
+      "from": "2026-11-01T00:00:00Z",
+      "five": {
+        "W": "saga",
+        "U": "time",
+        "B": "-1/-1",
+        "R": "oil",
+        "G": "energy"
+      }
+    },
+    {
+      "from": "2026-12-28T20:02:00Z",
+      "homes": {
+        "Naya": "saga",
+        "Esper": "time",
+        "Mardu": "-1/-1",
+        "Temur": "oil",
+        "Jeskai": "energy",
+        "Jund": "charge",
+        "Bant": "stun",
+        "Grixis": "quest",
+        "Sultai": "rad",
+        "Abzan": "keywords"
+      }
+    },
+    {
+      "from": "2026-12-30T08:46:00Z",
+      "homes": {
+        "Naya": "saga",
+        "Esper": "time",
+        "Mardu": "-1/-1",
+        "Temur": "oil",
+        "Jeskai": "quest",
+        "Jund": "charge",
+        "Bant": "stun",
+        "Grixis": "energy",
+        "Sultai": "rad",
+        "Abzan": "keywords"
+      }
+    }
+  ],
+  "tagsFrom": "2026-11-15T02:00:00Z",
+  "earlyTags": {
+    "Sage of Shaila's Claim": [
+      "energy"
+    ],
+    "Peema Aether-Seer": [
+      "energy"
+    ],
+    "Aetherstream Leopard": [
+      "energy"
+    ],
+    "Epochrasite": [
+      "time"
+    ],
+    "Rotating Fireplace": [
+      "time"
+    ],
+    "Alaundo the Seer": [
+      "time"
+    ],
+    "The City on the Edge of Forever": [
+      "saga"
+    ],
+    "Barrenton Medic": [
+      "-1/-1"
+    ]
+  },
+  "moments": [
+    {
+      "at": "2026-11-14T22:31:00Z",
+      "text": "It starts with oil",
+      "why": "Twelve red cards are the first ones in."
+    },
+    {
+      "at": "2026-11-14T22:33:00Z",
+      "text": "Green gets energy",
+      "why": "Fifteen cards at once. Three don't last two minutes."
+    },
+    {
+      "at": "2026-11-14T22:40:00Z",
+      "text": "Black gets -1/-1 counters",
+      "why": "Every theme here is a different kind of counter."
+    },
+    {
+      "at": "2026-11-14T22:51:00Z",
+      "text": "White gets Sagas",
+      "why": "Sagas count up their chapters with lore counters."
+    },
+    {
+      "at": "2026-11-14T22:55:00Z",
+      "text": "Blue gets time",
+      "why": "That makes five themes, one for each color."
+    },
+    {
+      "at": "2026-11-14T22:59:00Z",
+      "text": "Glue arrives",
+      "why": "Proliferate works with every counter, so these cards hold the themes together."
+    },
+    {
+      "at": "2026-11-14T23:05:00Z",
+      "text": "The first gold cards",
+      "why": "Each one ties a theme to two colors."
+    },
+    {
+      "at": "2026-11-14T23:59:00Z",
+      "text": "Themes spread out",
+      "why": "Energy moves into blue and black. Oil moves into blue and green."
+    },
+    {
+      "at": "2026-11-15T00:06:00Z",
+      "text": "The other themes spread too",
+      "why": "White and black get time. White and red get -1/-1."
+    },
+    {
+      "at": "2026-11-15T00:28:00Z",
+      "text": "Artifacts join in",
+      "why": "Any deck can play them, whatever its colors."
+    },
+    {
+      "at": "2026-11-15T00:39:00Z",
+      "text": "180 cards",
+      "why": "The first full version, built in about two hours."
+    },
+    {
+      "at": "2026-11-15T01:48:00Z",
+      "text": "The first upgrade",
+      "why": "Four little artifacts leave. Tekuthal makes every proliferate count twice."
+    },
+    {
+      "at": "2026-12-28T17:20:00Z",
+      "text": "Six weeks later",
+      "why": "The cube comes back out."
+    },
+    {
+      "at": "2026-12-28T20:02:00Z",
+      "text": "Five themes become ten",
+      "why": "Charge, stun, quest, rad and keywords join. Now each theme gets three colors."
+    },
+    {
+      "at": "2026-12-28T21:34:00Z",
+      "text": "The big cut: 329 to 240",
+      "why": "240 was the goal, and plain +1/+1 counter cards were on the way out."
+    },
+    {
+      "at": "2026-12-29T16:34:00Z",
+      "text": "Goodbye, Hungry Hungry Heifer",
+      "why": "She eats one of your counters every turn, or she leaves. She left."
+    },
+    {
+      "at": "2026-12-29T16:45:00Z",
+      "text": "More -1/-1 creatures try out",
+      "why": "Eleven cards come in. Four of them are gone within the hour."
+    },
+    {
+      "at": "2026-12-29T17:40:00Z",
+      "text": "The new themes fill in",
+      "why": "Rad, stun and keywords were still short on cards."
+    },
+    {
+      "at": "2026-12-29T18:04:00Z",
+      "text": "Signets for everyone",
+      "why": "With three-color themes, every deck needs help with its mana."
+    },
+    {
+      "at": "2026-12-29T18:13:00Z",
+      "text": "One swap at a time",
+      "why": "From here, each swap is suggested first, then approved or turned down."
+    },
+    {
+      "at": "2026-12-29T18:33:00Z",
+      "text": "Four more Sagas",
+      "why": "Elspeth Conquers Death brings removal along with its chapters."
+    },
+    {
+      "at": "2026-12-29T19:27:00Z",
+      "text": "Fable of the Mirror-Breaker",
+      "why": "A Saga strong enough to pull you into red."
+    },
+    {
+      "at": "2026-12-29T20:54:00Z",
+      "text": "Time gets its own mana",
+      "why": "Sol Talisman costs nothing. You just wait three turns for it."
+    },
+    {
+      "at": "2026-12-29T21:48:00Z",
+      "text": "Shriekhorn is out",
+      "why": "Remember this one. It comes back."
+    },
+    {
+      "at": "2026-12-29T22:56:00Z",
+      "text": "Arwen joins keywords",
+      "why": "She passes out lifelink counters."
+    },
+    {
+      "at": "2026-12-30T07:08:00Z",
+      "text": "Thorna and Twigtooth lead -1/-1",
+      "why": "Kelsien, the Plague steps down."
+    },
+    {
+      "at": "2026-12-30T07:13:00Z",
+      "text": "Falco Spara leads stun",
+      "why": "Kros, Defense Contractor steps down."
+    },
+    {
+      "at": "2026-12-30T08:08:00Z",
+      "text": "It becomes a desert cube",
+      "why": "There's no box of basic lands. If you want lands, you draft them."
+    },
+    {
+      "at": "2026-12-30T08:11:00Z",
+      "text": "Ten talismans",
+      "why": "Every color pair gets one, right beside its signet."
+    },
+    {
+      "at": "2026-12-30T08:46:00Z",
+      "text": "Quest and energy trade colors",
+      "why": "Quest goes to Jeskai and energy goes to Grixis, so black's quest cards leave."
+    },
+    {
+      "at": "2026-12-30T08:54:00Z",
+      "text": "Me, the Immortal leads oil",
+      "why": "The Swarmlord steps down."
+    },
+    {
+      "at": "2026-12-30T08:56:00Z",
+      "text": "Kilo leads quest",
+      "why": "Satya made energy, and Jeskai isn't the energy team anymore."
+    },
+    {
+      "at": "2026-12-30T09:02:00Z",
+      "text": "Old friends return",
+      "why": "Grixis needs black energy cards. Five that were cut on December 28 come back."
+    },
+    {
+      "at": "2026-12-30T09:06:00Z",
+      "text": "White energy says goodbye",
+      "why": "It has no home now. Demon of Dark Schemes lasted four minutes."
+    },
+    {
+      "at": "2026-12-30T09:12:00Z",
+      "text": "Better over than short",
+      "why": "The plan: add plenty now, and cut later."
+    },
+    {
+      "at": "2026-12-30T09:31:00Z",
+      "text": "360 cards",
+      "why": "Four players take 60 each, so every draft leaves 120 cards behind."
+    },
+    {
+      "at": "2026-12-30T09:47:00Z",
+      "text": "A big dose of glue",
+      "why": "These cards fit any theme, so no draft gets stuck."
+    },
+    {
+      "at": "2026-12-30T10:00:00Z",
+      "text": "Help for stun",
+      "why": "Stun and quest had fallen behind the other themes."
+    },
+    {
+      "at": "2026-12-30T10:07:00Z",
+      "text": "Paying you for variety",
+      "why": "Storm of Forms and Bribe Taker get better with each kind of counter you have."
+    },
+    {
+      "at": "2026-12-30T10:14:00Z",
+      "text": "Tidus leads stun",
+      "why": "Falco Spara's turn is over after three hours."
+    },
+    {
+      "at": "2026-12-30T10:24:00Z",
+      "text": "Two hatchlings leave",
+      "why": "They were in the wrong colors for Mardu, so they threw off the -1/-1 count."
+    },
+    {
+      "at": "2026-12-30T10:29:00Z",
+      "text": "One hatchling returns",
+      "why": "Belligerent Hatchling fits Mardu's colors, so it gets another chance."
+    },
+    {
+      "at": "2026-12-30T10:32:00Z",
+      "text": "The original dual lands",
+      "why": "They come in untapped and cost no life."
+    },
+    {
+      "at": "2026-12-30T10:33:00Z",
+      "text": "The shock lands leave",
+      "why": "The talismans go with them, by mistake."
+    },
+    {
+      "at": "2026-12-30T10:35:00Z",
+      "text": "The talismans are back",
+      "why": "Keeping signets and talismans gives every pair two ways to fix its mana."
+    },
+    {
+      "at": "2026-12-30T10:40:00Z",
+      "text": "Vulturous Zombie gets a try",
+      "why": "It grows every time a card hits an opponent's graveyard."
+    },
+    {
+      "at": "2026-12-30T10:42:00Z",
+      "text": "Two minutes later",
+      "why": "That vulture was too scary. Host of the Hereafter takes the spot."
+    },
+    {
+      "at": "2026-12-30T10:51:00Z",
+      "text": "Trimming -1/-1",
+      "why": "It had grown past the other themes, so five cards go."
+    },
+    {
+      "at": "2026-12-30T11:02:00Z",
+      "text": "Filling two gaps",
+      "why": "Red needed glue. Gift of the Viper covers stun, keywords and removal."
+    },
+    {
+      "at": "2026-12-30T11:08:00Z",
+      "text": "An infinite combo",
+      "why": "All Will Be One goes infinite with Quest for Pure Flame. Both get to stay."
+    },
+    {
+      "at": "2026-12-30T11:22:00Z",
+      "text": "Two-color decks count too",
+      "why": "The goal: ten cards for every theme that a color pair can play."
+    },
+    {
+      "at": "2026-12-30T11:53:00Z",
+      "text": "Charge catches up",
+      "why": "It was the smallest theme at 15. Five new cards help, and Shriekhorn is back."
+    },
+    {
+      "at": "2026-12-30T11:57:00Z",
+      "text": "Goodbye, Iron Apprentice",
+      "why": "It only brought +1/+1 counters. That's 360 again."
+    },
+    {
+      "at": "2026-12-30T14:03:00Z",
+      "text": "Evening things out",
+      "why": "The goal is 19 cards in every theme."
+    }
+  ]
+}
