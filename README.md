@@ -2,6 +2,8 @@
 
 Plays the full edit history of [Counter Cube](https://cubecobra.com/cube/list/cube-of-counters) as a movie. Cards fly into and out of a deck box, and the two theme wheels update as it goes.
 
+`shuffle.html` is the reset guide: it shows how to sort, shuffle and pack the cube for 2, 4, 6 or 8 players after a draft.
+
 ## How it stays up to date
 
 A GitHub Action reads the cube's history from CubeCobra every 6 hours and republishes the site. New edits show up at the end of the movie. To update right away, open **Actions**, choose **Update the movie**, and press **Run workflow**.
