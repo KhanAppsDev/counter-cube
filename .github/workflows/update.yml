@@ -34,7 +34,7 @@ jobs:
           git add data/history.json
           git diff --cached --quiet || (git commit -m "Update cube history" && git push)
       - name: Collect the site
-        run: mkdir _site && cp -r index.html shuffle.html config.json data _site/
+        run: mkdir _site && cp -r *.html config.json data _site/ && (cp *.css *.js _site/ || true)
       - uses: actions/configure-pages@v5
         with:
           enablement: true
