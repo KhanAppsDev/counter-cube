@@ -3,74 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Counter Cube: reset after a draft</title>
+<title>Counter Cube: shuffle</title>
 <meta name="description" content="Step by step: sort, shuffle and pack the Counter Cube for the next draft.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='9' width='22' height='19' rx='3' fill='%2308751a'/><rect x='9' y='3' width='14' height='12' rx='2' fill='%23f8f3c8' stroke='%231d2124'/></svg>">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#2b3138);--box:light-dark(#fff,#363d46);--ink:light-dark(#1d2124,#f0f2f4);--mute:light-dark(#565e64,#b4bdc5);--line:light-dark(#c6cacd,#56606b);--go:#08751a;--goink:light-dark(#08751a,#6fdc82)}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 "Open Sans","Segoe UI",system-ui,sans-serif;display:grid;grid-template:"head" auto "text" auto "stage" minmax(0,1fr) "bar" auto/minmax(0,1fr);height:100dvh;overflow:hidden}
-header{grid-area:head;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:8px 16px;background:var(--box);border-bottom:1px solid var(--line)}
-h1{font-size:18px;margin:0}
-a{color:var(--goink)}
-fieldset{border:0;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
-legend{float:left;padding:0 4px 0 0;font-size:15px;color:var(--mute)}
-fieldset label{position:relative;display:grid;place-items:center;min-width:42px;height:40px;border:1px solid var(--line);border-radius:5px;font-weight:700;cursor:pointer}
-fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-fieldset label:has(:checked){background:var(--go);border-color:var(--go);color:#fff}
-fieldset label:has(:focus-visible){outline:3px solid light-dark(#1768d8,#8fc0ff);outline-offset:1px}
-#text{grid-area:text;padding:12px 16px 4px;overflow:auto}
-#num{margin:0;color:var(--mute);font-size:14px;font-weight:600}
-h2{margin:2px 0 4px;font-size:21px;line-height:1.25;text-wrap:balance}
-#text p{margin:0 0 6px;max-width:62ch}
-#check{font-weight:600}
-#tip{color:var(--mute);font-size:15px}
-#stage{grid-area:stage;position:relative;min-height:0}
-canvas{position:absolute;inset:0;width:100%;height:100%}
-footer{grid-area:bar;display:flex;gap:10px;align-items:center;padding:8px 16px 10px;background:var(--box);border-top:1px solid var(--line)}
-button{font:inherit;font-weight:600;color:inherit;background:var(--box);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:6px 16px;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-#next{background:var(--go);border-color:var(--go);color:#fff;min-width:96px}
-#dots{display:flex;gap:4px;margin:0 auto;padding:0;list-style:none}
-#dots button{min-height:32px;min-width:22px;padding:0;border:0;background:none}
-#dots button::after{content:"";display:block;width:11px;height:11px;margin:auto;border-radius:50%;border:2px solid var(--mute)}
-#dots button[aria-current]::after{background:var(--go);border-color:var(--go)}
-:focus-visible{outline:3px solid light-dark(#1768d8,#8fc0ff);outline-offset:1px}
-[hidden]{display:none!important}
-@media(min-aspect-ratio:11/10){body{grid-template:"head head" auto "text stage" minmax(0,1fr) "bar bar" auto/minmax(230px,30%) minmax(0,1fr)}#text{padding:16px;border-right:1px solid var(--line)}}
-@media(max-height:500px){header{padding:4px 12px}h1{font-size:15px}header a{font-size:14px}fieldset label{height:32px;min-width:36px}#text{padding:8px 12px;font-size:14px;line-height:1.35}h2{font-size:17px}#tip{font-size:13px}footer{padding:4px 12px 6px}button{min-height:38px}}
-@media(max-width:480px){header a{margin-left:auto}fieldset{width:100%}legend{margin-right:auto}button{white-space:nowrap;font-size:15px}#all{padding:6px 10px}#next{min-width:0;padding:6px 14px}footer{gap:6px;padding:8px 10px}#dots{gap:0}#dots button{min-width:17px}}
-</style>
+<link rel="stylesheet" href="steps.css">
 </head>
 <body>
-<header><h1>Reset the cube</h1><a href="./">Watch the movie</a>
+<header><h1>Counter Cube</h1><nav class="tabs" aria-label="Pages"><a href="./">History</a><a href="shuffle.html" aria-current="page">Shuffle</a><a href="draft.html">Draft</a></nav>
 <fieldset id="players"><legend>Next draft</legend><label><input type="radio" name="p" value="2" aria-label="2 players">2</label><label><input type="radio" name="p" value="4" aria-label="4 players">4</label><label><input type="radio" name="p" value="6" aria-label="6 players">6</label><label><input type="radio" name="p" value="8" aria-label="8 players">8</label></fieldset></header>
 <section id="text" aria-live="polite"><p id="num"></p><h2 id="title"></h2><p id="body"></p><p id="check"></p><p id="tip"></p></section>
 <div id="stage"><canvas id="cv" role="img" aria-label="Animated cards showing this step"></canvas></div>
 <footer><button id="back" type="button">Back</button><ol id="dots"></ol><button id="all" type="button">Play all</button><button id="next" type="button">Next</button></footer>
 <script type="module">
-const $ = i => document.getElementById(i), cv = $('cv'), g = cv.getContext('2d');
-const FILL = { W: '#f8f3c8', U: '#aedcf5', B: '#b7aeb4', R: '#f5a991', G: '#9fd3a8', M: '#efdc86', C: '#d5d8dc', L: '#e0c5a3' };
+import { CO, view, clamp, mix, ease, setSeed, mixUp, copy, maker, fit, text, slot, fade, run } from './steps.js';
 const NAME = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', L: 'Lands', M: 'Everything else', box: 'Back in the box' };
-const CO = ['W', 'U', 'B', 'R', 'G'], N = 360;
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
-const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-let seed = 1;
-const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const mixUp = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const kinds = [...CO.flatMap(c => Array(30).fill(c)), ...Array(70).fill('M'), ...Array(20).fill('C'), ...Array(120).fill('L')];
-
-/* A state says which pile every card is in. piles: {key: [card, card, ...]} from bottom to top. */
-const copy = s => ({ arr: s.arr, piles: Object.fromEntries(Object.entries(s.piles).map(([k, v]) => [k, [...v]])) });
+const N = 360, kinds = [...CO.flatMap(c => Array(30).fill(c)), ...Array(70).fill('M'), ...Array(20).fill('C'), ...Array(120).fill('L')];
 function shuffled(s, keys) { const n = copy(s); for (const k of keys || Object.keys(n.piles)) mixUp(n.piles[k]); return n; }
 
 function build(players) {
-  seed = 4242;
-  const steps = [];
-  let s = { arr: { t: 'heap' }, piles: { heap: mixUp([...Array(N).keys()]) } };
-  const step = (title, body, check, tip) => { steps.push({ title, body, check, tip, ph: [] }); };
-  const go = (n, dur, how = 'move') => { steps[steps.length - 1].ph.push(phase(s, n, dur, how)); s = n; };
+  setSeed(4242);
+  const m = maker({ arr: { t: 'heap' }, piles: { heap: mixUp([...Array(N).keys()]) } }, N), step = m.step;
+  let s = m.s;
+  const go = (...a) => { m.go(...a); s = m.s; };
 
   step('Get every card back', 'Collect all the decks, sideboards and trashed cards, plus any packs you didn’t open. Take out tokens and dice.', 'You need all 360 cards.',
     players === 2 ? 'Short on time? For 2 players you can shuffle the whole cube and deal 25 packs of 9. It comes out almost as even.' : '');
@@ -103,12 +57,12 @@ function build(players) {
   n = { arr: { t: 'grid', n: 24, box: 0 }, piles: Object.fromEntries([...Array(24)].map((_, i) => ['S' + i, s.piles['S' + i]])) };
   go(n, .9); go(shuffled(s), 1.3, 'shuffle');
 
-  const to = (count, used) => { const m = { arr: { t: 'grid', n: count, box: 1 }, piles: { box: [] } }; for (let i = 0; i < 24; i++) if (i < used) m.piles['S' + i] = [...s.piles['S' + i]]; else m.piles.box.push(...s.piles['S' + i]); return m; };
+  const to = (count, used) => { const q = { arr: { t: 'grid', n: count, box: 1 }, piles: { box: [] } }; for (let i = 0; i < 24; i++) if (i < used) q.piles['S' + i] = [...s.piles['S' + i]]; else q.piles.box.push(...s.piles['S' + i]); return q; };
   if (players === 2) {
     step('Turn them into packs of 9', 'Use 15 stacks. Take 6 cards off each one, which leaves 15 packs of 9. Put the sixes together in groups of three, shuffle each group, and split it into two packs of 9.', '25 packs of 9. The other 9 stacks go back in the box.');
     go(to(15, 15), 1.8);
     n = copy(s); n.arr = { t: 'grid', n: 20, box: 1 };
-    for (let i = 0; i < 5; i++) { const m = []; for (let j = 0; j < 3; j++) m.push(...n.piles['S' + (i * 3 + j)].splice(-6)); n.piles['S' + (15 + i)] = m; }
+    for (let i = 0; i < 5; i++) { const six = []; for (let j = 0; j < 3; j++) six.push(...n.piles['S' + (i * 3 + j)].splice(-6)); n.piles['S' + (15 + i)] = six; }
     go(n, 2.4); go(shuffled(s, [...Array(5)].map((_, i) => 'S' + (15 + i))), 1.5, 'shuffle');
     n = copy(s); n.arr = { t: 'grid', n: 25, box: 1 };
     for (let i = 0; i < 5; i++) n.piles['S' + (20 + i)] = n.piles['S' + (15 + i)].splice(-9);
@@ -131,29 +85,12 @@ function build(players) {
     n = copy(s); n.arr = { t: 'seats', p: players, each, box: players === 4 ? 1 : 0 };
     go(n, 2.2);
   }
-  return steps;
+  m.steps.kinds = kinds;
+  return m.steps;
 }
 
-/* Works out when each card moves, so any moment can be drawn directly. */
-function phase(a, b, dur, how) {
-  const A = Array(N), B = Array(N), rank = Array(N).fill(0);
-  for (const [s, o] of [[a, A], [b, B]]) for (const [k, v] of Object.entries(s.piles)) v.forEach((c, i) => { o[c] = [k, i]; });
-  if (how === 'deal') { let r = 0; const each = {}; for (const k of Object.keys(b.piles)) b.piles[k].forEach((c, i) => { rank[c] = i * 24 + (each[k] ??= r++ % 24); }); }
-  else { const mv = [...Array(N).keys()].filter(c => A[c][0] !== B[c][0]).sort((x, y) => A[y][1] - A[x][1]); mv.forEach((c, i) => { rank[c] = i / Math.max(1, mv.length - 1) * 359; }); }
-  const side = Array.from({ length: N }, () => rnd() < .5 ? -1 : 1), wob = Array.from({ length: N }, () => rnd());
-  return { a, b, A, B, rank, side, wob, dur, how };
-}
-
-/* ---------- where piles sit ---------- */
-let W = 0, H = 0, colors = {};
-function fit(n, [x, y, w, h], cardW) { // best grid for n packs in this area
-  let best;
-  for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min(w / c / 1.28, h / r / 1.85, cardW); if (!best || s > best.s) best = { c, r, s }; }
-  const { c, r, s } = best;
-  return i => [x + (i % c + .5) * w / c, y + (Math.floor(i / c) + .5) * h / r + s * .1, s];
-}
 function place(arr, k) {
-  const pad = 12, wide = W > H * 1.15;
+  const { W, H } = view, pad = 12, wide = W > H * 1.15;
   if (k === 'heap') return [W / 2, H / 2, Math.min(W * .16, H * .2), 0];
   if (k === 'box') { const s = Math.min(W * .085, H * .11, 60); return wide ? [W - s * 1.15, H - s * 1.45, s, .004] : [W / 2, H - s * 1.35, s, .004]; }
   if (arr.t === 'seven') {
@@ -177,94 +114,26 @@ function place(arr, k) {
   return [...fit(arr.t === 'top' ? 24 : arr.n, area, 96)(i), .02];
 }
 
-/* ---------- drawing ---------- */
-function text(s, x, y, size, weight, color) { g.font = `${weight} ${size}px "Open Sans","Segoe UI",system-ui,sans-serif`; g.textAlign = 'center'; g.fillStyle = color; g.fillText(s, x, y); }
-function at(state, [k, i], c, ph) {
-  const [x, y, w, th] = place(state.arr, k);
-  if (k === 'heap') { const r = Math.sqrt(ph.wob[c]) * Math.min(W, H) * .36, a = c * 2.39996; return [x + Math.cos(a) * r * Math.min(1.5, W / H), y + Math.sin(a) * r, w * .62, (ph.wob[(c * 7) % N] - .5) * 3]; }
-  return [x, y - i * th * w, w, 0];
-}
-function draw() {
-  if (!W) return;
-  const ph = cur.ph[pi], t = clamp(pt / ph.dur), list = [], count = {};
-  g.clearRect(0, 0, W, H);
-  const span = ph.how === 'deal' ? .1 : .38, same = ph.a.arr === ph.b.arr;
-  for (let c = 0; c < N; c++) {
-    const [ka, ia] = ph.A[c], [kb, ib] = ph.B[c], moves = ka !== kb;
-    let u = moves ? clamp((t - ph.rank[c] / 359 * (1 - span)) / span) : ease(t);
-    const e = moves ? ease(u) : u, p = at(ph.a, [ka, ia], c, ph), q = at(ph.b, [kb, ib], c, ph);
-    let x = mix(p[0], q[0], e), y = mix(p[1], q[1], e), w = mix(p[2], q[2], e), r = mix(p[3], q[3], e), z = mix(ia, ib, e) + (ka[0] === 'S' ? +ka.slice(1) * 200 : 0);
-    if (ph.how === 'shuffle' && ia !== ib) { x += Math.sin(Math.PI * t) * ph.side[c] * w * .56; r = Math.sin(Math.PI * t) * ph.side[c] * .07; }
-    if (ph.how === 'gather') { const d = 1 + (1 - ease(t)) * .5; x = W / 2 + (x - W / 2) * d; y = H / 2 + (y - H / 2) * d; }
-    if (moves && u > 0 && u < 1) { y -= Math.sin(Math.PI * u) * w * .5; z += 1e5; }
-    const k = e > .85 ? kb : ka; count[k] = (count[k] || 0) + 1;
-    list.push([z, x, y, w, r, c]);
-  }
-  list.sort((a, b) => a[0] - b[0]);
+function under({ ph, t, count }) {
   // a pile's label sits under it and counts the cards as they land
-  const keys = new Set([...Object.keys(ph.a.piles), ...Object.keys(ph.b.piles)]);
+  const { W, H, colors } = view, keys = new Set([...Object.keys(ph.a.piles), ...Object.keys(ph.b.piles)]);
   for (const k of keys) {
     if (!NAME[k]) continue;
     const inA = k in ph.a.piles, inB = k in ph.b.piles, a = place(inA ? ph.a.arr : ph.b.arr, k), b = place(inB ? ph.b.arr : ph.a.arr, k), e = ease(t);
     const x = mix(a[0], b[0], e), y = mix(a[1], b[1], e), w = mix(a[2], b[2], e), n = count[k] || 0, fs = clamp(w * .2, 11, 17);
-    g.globalAlpha = inA && inB ? 1 : inB ? e : 1 - e;
-    g.beginPath(); g.roundRect(x - w / 2, y - w * .7, w, w * 1.395, w * .06); g.strokeStyle = colors.line; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]);
+    fade(inA && inB ? 1 : inB ? e : 1 - e); slot(x, y, w);
     const top = ph.b.arr.t === 'top' && k !== 'box';
     if (k === 'box') { text(`${NAME[k]}: ${n}`, W > H * 1.15 ? Math.min(x, W - fs * 4.9) : x, y + w * .7 + fs * 1.1, fs, 600, colors.mute); }
     else { text(top && W < 520 ? k === 'L' ? 'Lands' : NAME[k] : NAME[k], x, y + w * .7 + fs * 1.15, fs, 600, colors.mute); text(String(n), x, y + w * .7 + fs * 2.55, fs * 1.25, 700, colors.ink); }
-    g.globalAlpha = 1;
   }
-  g.lineWidth = .8; g.strokeStyle = '#0005';
-  for (const [, x, y, w, r, c] of list) {
-    const h = w * 1.395;
-    g.save(); g.translate(x, y); if (r) g.rotate(r);
-    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * .06); g.fillStyle = FILL[kinds[c]]; g.fill(); g.stroke();
-    if (w > 26) { g.fillStyle = '#ffffff70'; g.fillRect(-w * .4, -h * .37, w * .8, h * .38); }
-    g.restore();
-  }
+}
+function over({ ph, t }) {
   if (ph.b.arr.t === 'seats') {
-    const { p, each } = ph.b.arr; g.globalAlpha = ease(clamp((t - .5) * 2));
-    for (let i = 0; i < p; i++) { const a = place(ph.b.arr, 'S' + i * each), b = place(ph.b.arr, 'S' + (i * each + each - 1)); text(`Player ${i + 1}`, (a[0] + b[0]) / 2, a[1] + a[2] * 1.02, clamp(a[2] * .24, 12, 18), 700, colors.ink); }
-    g.globalAlpha = 1;
+    const { p, each } = ph.b.arr; fade(ease(clamp((t - .5) * 2)));
+    for (let i = 0; i < p; i++) { const a = place(ph.b.arr, 'S' + i * each), b = place(ph.b.arr, 'S' + (i * each + each - 1)); text(`Player ${i + 1}`, (a[0] + b[0]) / 2, a[1] + a[2] * 1.02, clamp(a[2] * .24, 12, 18), 700, view.colors.ink); }
   }
 }
-
-/* ---------- stepping through ---------- */
-let players = 4, steps, si = 0, cur, pi = 0, pt = 0, running = false, all = false, wait = 0, last = 0;
-try { const s = +localStorage.getItem('players'); if ([2, 4, 6, 8].includes(s)) players = s; } catch {}
-const still = matchMedia('(prefers-reduced-motion:reduce)');
-function show(i, play = true) {
-  si = clamp(i, 0, steps.length - 1); cur = steps[si]; pi = 0; pt = 0; wait = 0;
-  $('num').textContent = `Step ${si + 1} of ${steps.length}`; $('title').textContent = cur.title; $('body').textContent = cur.body;
-  $('check').textContent = cur.check || ''; $('check').hidden = !cur.check; $('tip').textContent = cur.tip || ''; $('tip').hidden = !cur.tip; $('text').scrollTop = 0;
-  $('back').disabled = si === 0; $('next').textContent = si === steps.length - 1 ? 'Restart' : 'Next';
-  [...$('dots').querySelectorAll('button')].forEach((b, j) => j === si ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-  if (still.matches || !play) { pi = cur.ph.length - 1; pt = cur.ph[pi].dur; running = false; draw(); } else start();
-}
-function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
-function tick(now) {
-  if (!running) return;
-  let dt = Math.min(.1, (now - last) / 1000); last = now;
-  if (wait > 0) { wait -= dt; if (wait <= 0) return si < steps.length - 1 ? (show(si + 1), requestAnimationFrame(tick)) : setAll(false); return requestAnimationFrame(tick); }
-  pt += dt;
-  while (pt >= cur.ph[pi].dur) { if (pi < cur.ph.length - 1) { pt -= cur.ph[pi].dur; pi++; } else { pt = cur.ph[pi].dur; if (all) wait = 2.5; else running = false; break; } }
-  draw(); if (running) requestAnimationFrame(tick);
-}
-function setAll(on) { all = on; $('all').textContent = on ? 'Pause' : 'Play all'; if (!on) { wait = 0; running = false; draw(); } }
-function choose(p) {
-  players = p; try { localStorage.setItem('players', p); } catch {}
-  steps = build(p); $('dots').replaceChildren(...steps.map((s, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Step ${i + 1}: ${s.title}`); b.onclick = () => { setAll(false); show(i); }; li.append(b); return li; }));
-}
-document.querySelectorAll('[name=p]').forEach(r => { r.checked = +r.value === players; r.onchange = () => { const i = si, n = steps.length; choose(+r.value); setAll(false); show(i === n - 1 ? steps.length - 1 : Math.min(i, steps.length - 1)); }; });
-$('next').onclick = () => { setAll(false); show(si === steps.length - 1 ? 0 : si + 1); };
-$('back').onclick = () => { setAll(false); show(si - 1); };
-$('all').onclick = () => { if (all) return setAll(false); setAll(true); if (si === steps.length - 1) show(0); else if (pi === cur.ph.length - 1 && pt >= cur.ph[pi].dur) show(si + 1); start(); };
-addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft' && si) $('back').click(); });
-function theme() { const s = document.createElement('i'); document.body.append(s); for (const n of ['ink', 'mute', 'line']) { s.style.color = `var(--${n})`; colors[n] = getComputedStyle(s).color; } s.remove(); }
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { theme(); draw(); });
-new ResizeObserver(() => { const r = $('stage').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); draw(); }).observe($('stage'));
-theme(); choose(players); show(0);
-window.reset = { get steps() { return steps; }, show, choose(p) { choose(p); document.querySelector(`[name=p][value="${p}"]`).checked = true; }, at(i, f, t) { show(i, false); pi = f; pt = cur.ph[f].dur * t; draw(); } };
+run({ build, place, under, over });
 </script>
 </body>
 </html>

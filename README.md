@@ -2,7 +2,13 @@
 
 Plays the full edit history of [Counter Cube](https://cubecobra.com/cube/list/cube-of-counters) as a movie. Cards fly into and out of a deck box, and the two theme wheels update as it goes.
 
-`shuffle.html` is the reset guide: it shows how to sort, shuffle and pack the cube for 2, 4, 6 or 8 players after a draft.
+The site has three tabs:
+
+- **History** (`index.html`): the movie.
+- **Shuffle** (`shuffle.html`): how to sort, shuffle and pack the cube after a draft.
+- **Draft** (`draft.html`): how to draft it with 2, 4, 6 or 8 players.
+
+Shuffle and Draft share `steps.js` and `steps.css`.
 
 ## How it stays up to date
 

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counter Cube: draft</title>
+<meta name="description" content="Step by step: how to draft the Counter Cube with 2, 4, 6 or 8 players.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='9' width='22' height='19' rx='3' fill='%2308751a'/><rect x='9' y='3' width='14' height='12' rx='2' fill='%23f8f3c8' stroke='%231d2124'/></svg>">
+<link rel="stylesheet" href="steps.css">
+</head>
+<body>
+<header><h1>Counter Cube</h1><nav class="tabs" aria-label="Pages"><a href="./">History</a><a href="shuffle.html">Shuffle</a><a href="draft.html" aria-current="page">Draft</a></nav>
+<fieldset id="players"><legend>Players</legend><label><input type="radio" name="p" value="2" aria-label="2 players">2</label><label><input type="radio" name="p" value="4" aria-label="4 players">4</label><label><input type="radio" name="p" value="6" aria-label="6 players">6</label><label><input type="radio" name="p" value="8" aria-label="8 players">8</label></fieldset></header>
+<section id="text" aria-live="polite"><p id="num"></p><h2 id="title"></h2><p id="body"></p><p id="check"></p><p id="tip"></p></section>
+<div id="stage"><canvas id="cv" role="img" aria-label="Animated cards showing this step"></canvas></div>
+<footer><button id="back" type="button">Back</button><ol id="dots"></ol><button id="all" type="button">Play all</button><button id="next" type="button">Next</button></footer>
+<script type="module">
+import { CO, view, clamp, mix, ease, setSeed, rnd, mixUp, copy, maker, fit, text, slot, fade, run } from './steps.js';
+const RULES = {
+  4: { packs: 3, size: 20, picks: 16, deck: 40, lands: 17 },
+  6: { packs: 4, size: 15, picks: 15, deck: 40, lands: 17 },
+  8: { packs: 3, size: 15, picks: 15, deck: 30, lands: 13 },
+};
+const NTH = ['first', 'second', 'third', 'fourth'], NUM = { 2: 'two', 3: 'three', 4: 'four' };
+
+// A made-up but realistic pack: a third lands, the rest a mix.
+function deal(packs, size) {
+  const kinds = [], out = [];
+  for (let i = 0; i < packs; i++) {
+    const L = Math.floor((i + 1) * size / 3) - Math.floor(i * size / 3), k = mixUp([...Array(L).fill('L'), ...Array.from({ length: size - L }, () => rnd() < .62 ? CO[Math.floor(rnd() * 5)] : rnd() < .78 ? 'M' : 'C')]);
+    out.push(k.map(x => kinds.push(x) - 1));
+  }
+  return [kinds, out];
+}
+function deck(m, kinds, mine, size, lands) { // lay out player 1's finished deck
+  const n = copy(m.s), all = n.piles[mine]; delete n.piles[mine];
+  const L = all.filter(c => kinds[c] === 'L').slice(0, lands), rank = [...CO, 'M', 'C'];
+  const S = all.filter(c => kinds[c] !== 'L').sort((a, b) => rank.indexOf(kinds[a]) - rank.indexOf(kinds[b])).slice(0, size - lands), used = new Set([...L, ...S]);
+  [...S, ...L].forEach((c, i) => { n.piles['C' + i] = [c]; });
+  n.piles.O = all.filter(c => !used.has(c)); n.arr = { t: 'deck', n: size };
+  m.go(n, 2.6);
+}
+
+function build(players) {
+  setSeed(977 + players);
+  return players === 2 ? grid() : table(players);
+}
+
+function table(P) {
+  const { packs, size, picks, deck: dk, lands } = RULES[P], [kinds, list] = deal(P * packs, size), arr = { t: 'table', p: P };
+  const m = maker({ arr, piles: { B: list.flat() } }, kinds.length), got = Array.from({ length: P }, () => [0, 0]);
+  let n = { arr, piles: {} };
+  list.forEach((c, i) => { n.piles[`K${i % P}_${Math.floor(i / P)}`] = c; });
+  const seats = [...Array(P).keys()];
+  const open = r => { const n = copy(m.s); for (const p of seats) { n.piles['H' + p] = n.piles[`K${p}_${r}`]; delete n.piles[`K${p}_${r}`]; } m.go(n, 1); };
+  const choose = (n, p) => { // take a land when this player is short on them
+    const h = n.piles['H' + p], g = got[p], land = g[0] < (g[0] + g[1] + 1) * (lands + 2) / (packs * picks);
+    let i = h.findLastIndex(c => (kinds[c] === 'L') === land); if (i < 0) i = h.length - 1;
+    const c = h.splice(i, 1)[0]; g[kinds[c] === 'L' ? 0 : 1]++; (n.piles['D' + p] ??= []).push(c);
+  };
+  const pick = d => { const n = copy(m.s); seats.forEach(p => choose(n, p)); m.go(n, d, 'pass'); };
+  const turn = (n, dir) => { const h = seats.map(p => n.piles['H' + p]); seats.forEach(p => { n.piles['H' + (p + dir + P) % P] = h[p]; }); };
+  const pass = (dir, d) => { const n = copy(m.s); turn(n, dir); m.go(n, d, 'pass'); };
+  const rest = (dir, left, d) => { const n = copy(m.s); for (let i = 0; i < left; i++) { turn(n, dir); seats.forEach(p => choose(n, p)); } m.go(n, d); };
+  const burn = d => { const n = copy(m.s); n.piles.T ??= []; for (const p of seats) { n.piles.T.push(...n.piles['H' + p]); delete n.piles['H' + p]; } m.go(n, d); };
+  const tail = size - picks;
+
+  m.step('Hand out the packs', `Everyone gets ${packs} packs of ${size}. Keep them face down in front of you.`, `${P * packs} packs in all.`);
+  m.go(n, 2.2);
+  m.step('Open your first pack', 'Pick the one card you want most. Put it face down in your own pile.', '');
+  open(0); pick(1.1);
+  m.step('Pass to your left', 'Hand the rest of the pack to the player on your left. Pick one card from the pack you get, then pass again.', '', 'Take lands as you go. There’s no box of basic lands.');
+  for (let i = 0; i < 3; i++) { pass(1, 1.1 - i * .15); pick(.9 - i * .1); }
+  if (tail) {
+    m.step('Trash the last 4', `Stop after ${picks} picks. The 4 cards left in each pack go in the trash, and nobody gets them.`, `You should have ${picks} cards from this pack.`);
+    rest(1, picks - 4, 2.4); burn(1.4);
+  } else {
+    m.step('Draft every card', 'Keep picking and passing until the pack is empty.', `You should have ${size} cards from this pack.`);
+    rest(1, picks - 4, 2.6);
+  }
+  m.step('Open your second pack', `Everyone starts at the same time again. This time, pass to your right.${tail ? ' Trash the last 4 here too.' : ''}`, 'Switch direction with every new pack.');
+  open(1); pick(.8); pass(-1, 1); pick(.7); pass(-1, .9); pick(.7); rest(-1, picks - 3, 1.8); if (tail) burn(1);
+  const dirs = packs === 3 ? 'Pass your third pack to the left.' : 'Pass your third pack to the left and your fourth to the right.';
+  m.step('Finish your packs', dirs + (tail ? ' Trash the last 4 one more time.' : ''), `You should have ${packs * picks} cards.`);
+  for (let r = 2; r < packs; r++) { const d = r % 2 ? -1 : 1; open(r); pick(.7); pass(d, .8); pick(.6); rest(d, picks - 2, 1.8); if (tail) burn(1); }
+  m.step(`Build a ${dk}-card deck`, P === 8 ? `Use 12 or 13 lands and about 17 spells. The other ${packs * picks - dk} cards are your sideboard.` : `Use about ${lands} lands and ${dk - lands} spells. The other ${packs * picks - dk} cards are your sideboard.`, '', 'Done playing? The Shuffle tab shows how to reset the cube.');
+  deck(m, kinds, 'D0', dk, lands);
+  m.steps.kinds = kinds; return m.steps;
+}
+
+function grid() {
+  const [kinds, list] = deal(25, 9), arr = { t: 'two' }, m = maker({ arr, piles: { K: list.flat().reverse(), D0: [], D1: [], T: [] } }, kinds.length);
+  const lay = d => { const n = copy(m.s); for (let i = 0; i < 9; i++) n.piles['X' + i] = [n.piles.K.pop()]; m.go(n, d); };
+  const take = (who, cells, d) => { const n = copy(m.s); for (const i of cells) if (n.piles['X' + i]) { n.piles[who].push(...n.piles['X' + i]); delete n.piles['X' + i]; } m.go(n, d); };
+  const ALL = [...Array(9).keys()];
+  m.step('Set out 25 packs of 9', 'Stack the packs face down between you. Pick who goes first.', '');
+  m.go(copy(m.s), .6);
+  m.step('Open one pack', 'Lay the 9 cards face up in a 3 by 3 grid. You both see everything.', '');
+  lay(1.6);
+  m.step('First player takes a row or column', 'Take all three cards in any one row or column.', '');
+  take('D0', [3, 4, 5], 1.5);
+  m.step('Second player takes a row or column', 'Take a row or column from what’s left. If it crosses the gap, you get two cards instead of three.', '');
+  take('D1', [0, 3, 6], 1.5);
+  m.step('Trash the rest', 'The cards left in the grid are out of the draft.', '');
+  take('T', ALL, 1.3);
+  m.step('Switch who goes first', 'Open the next pack. This time the other player picks first.', 'Take turns going first for the whole draft.');
+  lay(1.4); take('D1', [2, 5, 8], 1.2); take('D0', [0, 3, 6], 1.2); take('T', ALL, 1);
+  m.step('Go through all 25 packs', 'Keep going until the stack is gone.', 'You’ll each have about 67 cards.', 'Take lands as you go. There’s no box of basic lands.');
+  lay(.7); take('D0', [0, 1, 2], .6); take('D1', [6, 7, 8], .6); take('T', ALL, .5);
+  const n = copy(m.s);
+  for (let r = 0; n.piles.K.length; r++) { const p = Array.from({ length: 9 }, () => n.piles.K.pop()), a = 'D' + (r + 1) % 2, b = 'D' + r % 2, k = r % 3 ? 2 : 3; n.piles[a].push(...p.splice(0, 3)); n.piles[b].push(...p.splice(0, k)); n.piles.T.push(...p); }
+  m.go(n, 3.6);
+  m.step('Build a 40-card deck', 'Use about 17 lands and 23 spells. The rest are your sideboard.', '', 'Done playing? The Shuffle tab shows how to reset the cube.');
+  deck(m, kinds, 'D0', 40, 17);
+  m.steps.kinds = kinds; return m.steps;
+}
+
+/* ---------- where things sit ---------- */
+// Seats go clockwise, so passing to the left moves to the next seat.
+function seat(P, p) {
+  const { W, H } = view, half = P / 2, tall = H > W * 1.05, first = p < half, i = first ? p : P - 1 - p;
+  if (tall) { const ch = H / half; return [W * (first ? .77 : .23), ch * (i + .47), Math.min(W * .4 / 3.9, ch / 2.5, 70)]; }
+  const cw = W / half; return [cw * (i + .5), H * (first ? .22 : .74), Math.min(cw / 4.1, H / 4.6, 84)];
+}
+function place(arr, k) {
+  const { W, H } = view, tall = H > W * 1.05, id = k[0];
+  if (arr.t === 'deck') {
+    const s = Math.min(W * .1, H * .12, 56);
+    if (id === 'C') return [...fit(arr.n, [10, 4, W - 20, H - s * 2.3], 90)(+k.slice(1)), 0];
+    if (id === 'O') return [W / 2, H - s * 1.35, s, .012];
+    return [W / 2, H * 1.6, s, 0];
+  }
+  if (arr.t === 'two') {
+    const s = tall ? Math.min(W * .15, H * .105) : Math.min(W * .075, H * .2);
+    if (id === 'X') { const i = +k.slice(1); return [W / 2 + (i % 3 - 1) * s * 1.18, H / 2 + (Math.floor(i / 3) - 1) * s * 1.55, s, 0]; }
+    const at = tall ? { D0: [.5, .89], D1: [.5, .11], K: [.13, .5], T: [.87, .5] } : { D0: [.09, .5], D1: [.91, .5], K: [.265, .5], T: [.735, .5] };
+    return [W * at[k][0], H * at[k][1], s, k === 'K' ? .0035 : .008];
+  }
+  if (id === 'B' || id === 'T') { const s = seat(arr.p, 0)[2] * (tall ? .75 : .8); return [W / 2, H * (tall ? .5 : .48), s, id === 'B' ? .003 : .012]; }
+  const [p, r] = k.slice(1).split('_').map(Number), [x, y, s] = seat(arr.p, p);
+  if (id === 'K') return [x - s * (1.24 + .1 * r), y - s * .1 * r, s, .008];
+  if (id === 'H') return [x, y, s, .004, .03];
+  return [x + s * 1.28, y, s, .008];
+}
+const down = k => 'KB'.includes(k[0]) || k[0] === 'D' && !flat;
+let flat = false;
+function under({ ph, t, count }) {
+  const { W, H, colors } = view, arr = ph.b.arr, from = ph.a.arr, e = ease(t);
+  flat = from.t === 'two';
+  const live = from.t === 'deck' ? null : from, fs = w => clamp(w * .2, 11, 16);
+  if (live) {
+    fade(arr.t === 'deck' ? 1 - e : 1);
+    if (live.t === 'two') for (const [k, name] of [['K', 'Packs'], ['T', 'Trash'], ['D0', 'Player 1'], ['D1', 'Player 2']]) {
+      const [x, y, w] = place(live, k), n = count[k] || 0; slot(x, y, w);
+      text(name, x, y + w * .7 + fs(w) * 1.15, fs(w), 700, colors.ink); text(k === 'K' ? `${Math.ceil(n / 9)} left` : `${n} card${n === 1 ? '' : 's'}`, x, y + w * .7 + fs(w) * 2.35, fs(w), 600, colors.mute);
+    } else {
+      for (let p = 0; p < live.p; p++) { const [x, y, s] = seat(live.p, p), f = clamp(s * .24, 11, 17); slot(x + s * 1.28, y, s); text(`Player ${p + 1}`, x, y + s * .7 + f * 1.45, f, 700, colors.ink); text(String(count['D' + p] || 0), x + s * 1.28, y + s * .7 + f * 1.45, f, 700, colors.mute); }
+      if (count.T || 'T' in ph.b.piles) { const [x, y, w] = place(live, 'T'); text(`Trash: ${count.T || 0}`, x, y + w * .7 + 14, clamp(w * .24, 11, 15), 600, colors.mute); }
+    }
+  }
+  if (arr.t === 'deck') { fade(e); const [x, y, w] = place(arr, 'O'); text(`Sideboard: ${count.O || 0}`, x, y + w * .7 + 16, 14, 600, colors.mute); }
+}
+run({ build, place, under, down });
+</script>
+</body>
+</html>
