@@ -29,6 +29,7 @@ button,select{font:inherit;color:inherit;background:var(--box);border:1px solid 
 #play{background:var(--go);border-color:var(--go);color:#fff;min-width:92px}
 .track{position:relative;flex:1;min-width:0;height:40px;display:flex;align-items:center}
 #seek{width:100%;margin:0;accent-color:var(--go);height:24px;cursor:pointer}
+#graph{position:absolute;left:8px;right:8px;top:0;width:calc(100% - 16px);height:32px;pointer-events:none}#graph path{fill:var(--goink);opacity:.32}#seek{position:relative}
 #marks{position:absolute;left:8px;right:8px;bottom:1px;height:7px;pointer-events:none}
 #marks i{position:absolute;width:3px;height:7px;margin-left:-1px;background:var(--mute);border-radius:1px}
 #time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
@@ -47,7 +48,7 @@ button,select{font:inherit;color:inherit;background:var(--box);border:1px solid 
   <div class="bar">
     <button id="play" type="button">Play</button>
     <button id="again" type="button">Restart</button>
-    <div class="track"><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Movie position"><div id="marks"></div></div>
+    <div class="track"><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Movie position"><svg id="graph" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><div id="marks"></div></div>
     <span id="time"></span>
     <button id="full" type="button" aria-label="Full screen" title="Full screen" hidden>⛶</button>
     <label class="sr" for="speed">Speed</label>
@@ -72,7 +73,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, out = t => 1 - (1 - t) ** 3, into = t => t * t * t;
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-let C, H, beats = [], total = 0, maxN = 1, maxV = 1, t = 0, playing = false, speed = 1, W = 0, Ht = 0, colors = {}, shown = -1;
+let C, H, cues = [], movieScale = 1, beats = [], total = 0, maxN = 1, maxV = 1, t = 0, playing = false, speed = 1, W = 0, Ht = 0, colors = {}, shown = -1;
 
 /* ---------- turning history into a timeline ---------- */
 function prepare() {
@@ -90,7 +91,8 @@ function prepare() {
     if (!cap && last && (n === 0 || (e[0] - last.end < 240000 && last.n + n < 40))) { last.ev.push(e); last.n += n; last.end = e[0]; }
     else groups.push({ ev: [e], n, cap, end: e[0] });
   }
-  let live = [], uid = 0, at = INTRO, themes = new Set(tags.map((x, i) => [x, i]).filter(x => C.themes[x[0]]).map(x => x[1]));
+  let live = [], uid = 0, at = INTRO;
+  const basic = /^(Plains|Island|Swamp|Mountain|Forest)$/, been = new Set(), tally = { in: 0, out: 0, short: null };
   const count = homes => {
     const v = {};
     for (const [trio, th] of Object.entries(homes)) {
@@ -118,7 +120,7 @@ function prepare() {
     }
   }
   const start = layAt(events[0][0]).homes;
-  let prev = { slots: new Map(), v: count(start), homes: start, n: 0, face: new Map() };
+  let prev = { slots: new Map(), v: count(start), homes: start, n: 0, face: new Map(), tally: { ...tally } };
   for (const x of groups) {
     const ins = [], outs = [];
     for (const [when, add, rem, edit] of x.ev) {
@@ -129,22 +131,47 @@ function prepare() {
         if (i < 0) i = live.findIndex(c => cards[c.k][1] === cards[k][1]);
         if (i < 0) continue;
         const [c] = live.splice(i, 1), j = ins.findIndex(y => y.id === c.id);
-        if (j >= 0) ins.splice(j, 1); else outs.push({ id: c.id, k: c.k });
+        if (j >= 0) ins.splice(j, 1); else outs.push({ id: c.id, k: c.k, stay: when - c.born });
+        tally.out++;
+        if (!basic.test(cards[k][1]) && !c.twin && (!tally.short || when - c.born < tally.short.ms)) tally.short = { ms: when - c.born, name: cards[k][1] };
       }
-      for (const [k, tg] of add) { const c = { id: uid, k, tags: early.get(uid) || tg }; uid++; live.push(c); ins.push(c); }
+      for (const [k, tg] of add) { const nm = cards[k][1], c = { id: uid, k, tags: early.get(uid) || tg, born: when, again: been.has(nm), twin: live.some(y => cards[y.k][1] === nm) }; uid++; tally.in++; been.add(nm); live.push(c); ins.push(c); }
     }
     const homes = layAt(x.end).homes, n = ins.length + outs.length, moved = Object.keys(homes).some(k => homes[k] !== prev.homes[k]);
-    const words = x.cap ? `${x.cap.text} ${x.cap.why || ''}`.split(/\s+/).length : 0;
-    const dur = Math.max(n ? .8 + .42 * Math.sqrt(n) : 0, x.cap ? 1.3 + words / 4.2 : .5, moved ? 5 : 0);
-    const next = { slots: slots(), v: count(homes), homes, n: live.length, face: new Map(live.map(c => [c.id, c.k])) };
-    const fly = [...ins.map(c => ({ id: c.id, k: c.k, in: true })), ...outs.map(c => ({ ...c, in: false }))];
-    const few = fly.length <= 8, f = few ? dur * .94 : Math.min(2.4, dur * .6);
-    fly.forEach((c, i) => { c.i = i; c.s = few ? i * .05 : (dur - f) * i / Math.max(1, fly.length - 1); c.d = few ? f - fly.length * .05 : f; });
-    beats.push({ at, dur, date: x.end, cap: x.cap, a: prev, b: next, fly, few, moved, name: x });
-    at += dur; prev = next;
+    const dur = Math.max(n ? .8 + .42 * Math.sqrt(n) : .5, moved ? 4.4 : 0);
+    const next = { slots: slots(), v: count(homes), homes, n: live.length, face: new Map(live.map(c => [c.id, c.k])), tally: { ...tally } };
+    // Cards on their way out line up on the left, new ones on the right.
+    const fly = [...outs.map(c => ({ ...c, in: false, note: noteFor(c, false) })), ...ins.map(c => ({ id: c.id, k: c.k, in: true, note: noteFor(c, true) }))];
+    beats.push({ dur, date: x.end, cap: x.cap, a: prev, b: next, fly, few: fly.length <= 8, moved });
+    prev = next;
     maxN = Math.max(maxN, live.length + 0); maxV = Math.max(maxV, ...Object.values(next.v));
   }
+  // A caption stays up until the next one, so every stretch between captions has to be long enough to read.
+  const firsts = beats.map((b, i) => b.cap ? i : -1).filter(i => i >= 0), spans = firsts.map((i, k) => beats.slice(i, firsts[k + 1] ?? beats.length));
+  for (const s of spans) {
+    const need = 1.05 + `${s[0].cap.text} ${s[0].cap.why || ''}`.split(/\s+/).length / 4.3, have = s.reduce((a, b) => a + b.dur, 0);
+    if (have < need) s.forEach(b => { b.dur *= need / have; });
+  }
+  // The movie always runs the same length, however much history there is.
+  const body = beats.reduce((a, b) => a + b.dur, 0), scale = C.seconds ? (C.seconds - INTRO - OUTRO) / body : 1;
+  for (const b of beats) {
+    b.at = at; b.dur *= scale; at += b.dur;
+    const n = b.fly.length, f = b.few ? b.dur * .96 : Math.min(2.4, b.dur * .6);
+    b.fly.forEach((c, i) => { c.i = i; c.s = b.few ? i * .04 : (b.dur - f) * i / Math.max(1, n - 1); c.d = b.few ? f - n * .04 : f; });
+  }
+  cues = spans.map(s => ({ cap: s[0].cap, at: s[0].at, end: s[s.length - 1].at + s[s.length - 1].dur }));
   total = at + OUTRO;
+  movieScale = scale;
+}
+const span = ms => { const m = ms / 60000, w = (n, u) => `${n} ${u}${n === 1 ? '' : 's'}`; return m < 1 ? w(Math.round(ms / 1000), 'second') : m < 60 ? w(Math.round(m), 'minute') : m < 1440 ? w(Math.round(m / 60), 'hour') : m < 20160 ? w(Math.round(m / 1440), 'day') : w(Math.round(m / 10080), 'week'); };
+// The little label on a flying card: a line from config.json, or a fact worked out from the history.
+function noteFor(c, coming) {
+  const say = C.notes?.[H.cards[c.k][1]] || {};
+  if (!coming) return say.out || `Stayed ${span(c.stay)}`;
+  if (c.again) return say.in2 || 'Back again';
+  if (say.in) return say.in;
+  const t = c.tags.map(i => H.tags[i]), th = t.find(x => C.themes[x]);
+  return th ? `${C.themes[th].icon} ${C.themes[th].name}` : t.includes('glue') ? '🍼 Glue' : '';
 }
 
 /* ---------- card pictures ---------- */
@@ -189,7 +216,7 @@ function layout(z = 1) {
   const wide = W > Ht * 1.3, short = wide && Ht < 430;
   if (wide) {
     const top = Ht * (short ? .8 : .74), R = Math.min(W * (short ? .118 : .108), top * .34);
-    return { wide, bx: mix(W * .64, W / 2, z), by: top * .6, bw: Math.min(W * .15, top * .3), R, one: [W * .26, top * .5, Math.min(R * 1.2, top * .39)], wheels: [[W * (short ? .182 : .172), top * .5], [W * (short ? .818 : .828), top * .5]], wall: [short ? 10 : 16, top + 4, W - (short ? 20 : 32), Ht - top - (short ? 6 : 12)], hov: W * mix(.5, .35, z), mid: top * .29, cap: top * .885, ch: top * .25, capw: W * (short ? .62 : .44) };
+    return { wide, bx: mix(W * .64, W / 2, z), by: top * .6, bw: Math.min(W * .15, top * .3), R, one: [W * .26, top * .5, Math.min(R * 1.2, top * .39)], wheels: [[W * (short ? .182 : .172), top * (short ? .54 : .6)], [W * (short ? .818 : .828), top * (short ? .54 : .6)]], wall: [short ? 10 : 16, top + 4, W - (short ? 20 : 32), Ht - top - (short ? 6 : 12)], hov: W * mix(.5, .35, z), mid: top * .29, cap: top * .885, ch: top * .25, capw: W * (short ? .62 : .44) };
   }
   const R = Math.min(W * .165, Ht * .1);
   return { wide, bx: W / 2, by: Ht * .315, bw: Math.min(W * .28, Ht * .13), R, one: [W / 2, Ht * .665, R * 1.2], wheels: [[W * .26, Ht * .665], [W * .74, Ht * .665]], wall: [10, Ht * .79, W - 20, Ht * .21 - 8], hov: W * .92, mid: Ht * .165, cap: Ht * .478, ch: Ht * .11, capw: W * .94 };
@@ -289,21 +316,46 @@ function flights(b, p, L, inside) {
     const u = (sec - c.s) / c.d;
     if (u <= 0 || u >= 1) continue;
     const lane = b.few ? (c.i - (n - 1) / 2) * cw * 1.05 : (hash(c.id) - .5) * (L.hov - cw), hx = bx + lane, hy = L.mid + (b.few ? 0 : (hash(c.id + 9) - .5) * cw * .5);
-    const side = b.few ? Math.sign(lane) || 1 : hash(c.id + 3) < .5 ? -1 : 1, tilt = (hash(c.id + 5) - .5) * .5;
-    let x, y, w = cw, r = 0, a = 1, low = false;
-    if (c.in) {
-      if (u < .3) { const e = out(u / .3); x = mix(bx + lane * 1.7 + side * W * .1, hx, e); y = mix(-cw, hy, e); r = tilt * (1 - e); }
-      else if (u < .66) { x = hx; y = hy; }
-      else { const e = into((u - .66) / .34); x = mix(hx, bx, ease((u - .66) / .34)); y = mix(hy, mouth + bw * .35, e); w = mix(cw, Math.min(cw, bw * .5), e); r = tilt * .3 * e; low = u > .8; }
-    } else {
-      if (u < .34) { const e = out(u / .34); x = mix(bx, hx, e); y = mix(mouth + bw * .3, hy, e); w = mix(Math.min(cw, bw * .5), cw, e); r = tilt * .3 * (1 - e); low = u < .14; }
-      else if (u < .68) { x = hx; y = hy; }
-      else { const e = into((u - .68) / .32); x = hx + side * e * W * .2; y = mix(hy, -cw * 1.2, e); r = tilt * 2 * e; a = 1 - e * .7; }
+    const tilt = (hash(c.id + 5) - .5) * .4, wy = (hash(c.id + 3) - .5) * cw * .8;
+    let x, y, w = cw, r = 0, a = 1, low = false, still = 0;
+    if (c.in) { // in from the right edge, a pause to be read, then down into the box
+      if (u < .26) { const e = out(u / .26); x = mix(W + cw, hx, e); y = mix(hy + wy, hy, e); r = (tilt + .22) * (1 - e); still = clamp(u / .26 * 3 - 2); }
+      else if (u < .74) { x = hx; y = hy; still = 1; }
+      else { const v = (u - .74) / .26, e = into(v); x = mix(hx, bx, ease(v)); y = mix(hy, mouth + bw * .35, e); w = mix(cw, Math.min(cw, bw * .5), e); r = -tilt * .3 * e; low = v > .55; still = 1 - v * 4; }
+    } else { // up out of the box, a pause, then away to the left edge
+      if (u < .26) { const v = u / .26, e = out(v); x = mix(bx, hx, e); y = mix(mouth + bw * .3, hy, e); w = mix(Math.min(cw, bw * .5), cw, e); r = tilt * .3 * (1 - e); low = v < .3; still = clamp(v * 3 - 2); }
+      else if (u < .72) { x = hx; y = hy; still = 1; }
+      else { const v = (u - .72) / .28, e = v * v; x = mix(hx, -cw, e); y = mix(hy, hy + wy, e); r = -(tilt + .3) * e; still = 1; }
     }
     if (low !== inside) continue;
     drawCard(c.k, x, y, w, r, a, b.few, c.in ? '#1ea63a' : '#d8283c');
+    if (b.few && c.note && still > 0) label(c.note, x, y, w, r, still, c.in);
   }
 }
+function label(s, x, y, w, r, a, coming) { // a ribbon across the bottom of a card
+  let f = Math.min(16, w * .115);
+  if (w < 84) return;
+  f = Math.max(11, f);
+  g.save(); g.translate(x, y); g.rotate(r); g.globalAlpha = a;
+  g.font = `700 ${f}px "Open Sans","Segoe UI",sans-serif`;
+  const lines = wrap(s, w * .96), h = lines.length * f * 1.22 + f * .55, top = w * 1.395 / 2 - h - w * .03;
+  g.beginPath(); g.roundRect(-w * .52, top, w * 1.04, h, 5); g.fillStyle = coming ? '#08751a' : '#a81223'; g.fill();
+  lines.forEach((l, i) => text(l, 0, top + f * 1.2 + i * f * 1.22, f, 700, '#fff'));
+  g.restore();
+}
+function board(b, p, L, a, ds) { // running totals in the corners: gone on the left, arrived on the right
+  const q = ease(p), A = b.a.tally, B = b.b.tally, big = Math.max(14, ds * .95), small = Math.max(12, ds * .66), roomy = L.wide && Ht >= 430, x = roomy ? 18 : 10;
+  g.save(); g.globalAlpha = a;
+  text(`${Math.round(mix(A.out, B.out, q))} out`, x, ds * 1.35, big, 700, colors.no, 'left');
+  text(`${Math.round(mix(A.in, B.in, q))} in`, W - x, ds * 1.35, big, 700, colors.goink, 'right');
+  if (roomy) {
+    const top = Object.entries(b.b.v).sort((m, n) => n[1] - m[1])[0];
+    if (B.short) { text(`Shortest stay: ${span(B.short.ms)}`, x, ds * 1.35 + small * 1.7, small, 600, colors.mute, 'left'); wrap(B.short.name, W * .2).forEach((l, i) => text(l, x, ds * 1.35 + small * (3 + i * 1.25), small, 700, colors.ink, 'left')); }
+    if (top?.[1]) { text('Biggest theme', W - x, ds * 1.35 + small * 1.7, small, 600, colors.mute, 'right'); text(`${C.themes[top[0]].icon} ${C.themes[top[0]].name}, ${top[1]} cards`, W - x, ds * 1.35 + small * 3, small, 700, colors.ink, 'right'); }
+  }
+  g.restore();
+}
+const clock = d => new Date(d).toLocaleString('en-US', { month: W < 640 ? 'short' : 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const fmt = d => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 function beatAt(x) { let lo = 0, hi = beats.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; beats[m].at <= x ? lo = m : hi = m - 1; } return lo; }
 function box2(head, why, x, y, w, size, a) { // a moment: what happened, and why under it
@@ -326,6 +378,7 @@ function draw() {
   const spread = fin ? clamp((t - end - .4) / 2.4) : 0, dim = 1 - clamp(spread * 2);
   g.clearRect(0, 0, W, Ht);
   if (dim > 0) {
+    if (t >= INTRO && !fin) board(b, p, L, 1, Math.max(15, Math.min(W * .02, 24)));
     g.globalAlpha = 1; wheels(b, p, L, dim, z); names(b, p, L, dim, false);
     g.save(); g.globalAlpha = dim; boxBack(L); stack(L, mix(b.a.n, b.b.n, p)); g.restore();
     if (!fin) flights(b, p, L, true);
@@ -336,7 +389,7 @@ function draw() {
   if (dim > 0) names(b, p, L, dim, true);
   const ds = Math.max(15, Math.min(W * .02, 24));
   if (t < INTRO) box2(C.title, `How it grew, starting ${fmt(beats[0].date)}`, L.bx, L.mid, W * .8, ds * 1.4, Math.min(1, (INTRO - t) / .5));
-  else if (!fin) { g.font = `700 ${ds}px "Open Sans","Segoe UI",system-ui,sans-serif`; const dw = g.measureText(fmt(b.date)).width + ds * 1.2; g.beginPath(); g.roundRect(W / 2 - dw / 2, ds * .25, dw, ds * 1.5, 6); g.fillStyle = colors.bg; g.fill(); text(fmt(b.date), W / 2, ds * 1.35, ds, 700); if (b.cap) box2(b.cap.text, b.cap.why, W / 2, L.cap, L.capw, ds, Math.min(clamp((t - b.at) / .25), clamp((b.at + b.dur - t) / .25))); }
+  else if (!fin) { g.font = `700 ${ds}px "Open Sans","Segoe UI",system-ui,sans-serif`; const dw = g.measureText(clock(b.date)).width + ds * 1.2; g.beginPath(); g.roundRect(W / 2 - dw / 2, ds * .25, dw, ds * 1.5, 6); g.fillStyle = colors.bg; g.fill(); text(clock(b.date), W / 2, ds * 1.35, ds, 700); const cue = cues.find(c => t >= c.at && t < c.end); if (cue) box2(cue.cap.text, cue.cap.why, W / 2, L.cap, L.capw, ds, Math.min(clamp((t - cue.at) / .18), clamp((cue.end - t) / .15))); }
   if (spread > 0) { g.save(); g.globalAlpha = spread; text(`${C.title}: ${b.b.n} cards`, W / 2, Math.max(32, Ht * .075), Math.max(20, Math.min(W * .035, 40)), 700); text(`${H.events.length} saved changes, ${fmt(beats[0].date)} to ${fmt(b.date)}`, W / 2, Math.max(52, Ht * .13), Math.max(13, Math.min(W * .017, 19)), 600, colors.mute); g.restore(); }
   if (i !== shown) { shown = i; note(b); }
 }
@@ -362,7 +415,7 @@ function tick(now) {
 }
 function play(on) { if (on && t >= total) t = 0; playing = on; lastT = performance.now(); sync(); if (on) requestAnimationFrame(tick); else draw(); }
 function seek(x) { t = clamp(x, 0, total); shown = -1; warm(); draw(); sync(); }
-function theme() { const s = getComputedStyle(document.body), probe = document.createElement('i'); document.body.append(probe); const v = n => { probe.style.color = `var(--${n})`; return getComputedStyle(probe).color; }; colors = Object.fromEntries(['bg', 'box', 'ink', 'mute', 'line', 'go', 'wood', 'wood2'].map(n => [n, v(n)])); probe.remove(); }
+function theme() { const s = getComputedStyle(document.body), probe = document.createElement('i'); document.body.append(probe); const v = n => { probe.style.color = `var(--${n})`; return getComputedStyle(probe).color; }; colors = Object.fromEntries(['bg', 'box', 'ink', 'mute', 'line', 'go', 'goink', 'wood', 'wood2'].map(n => [n, v(n)])); colors.no = v('noink'); probe.remove(); }
 function size() { const r = $('stage').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; Ht = r.height; cv.width = Math.round(W * d); cv.height = Math.round(Ht * d); g.setTransform(d, 0, 0, d, 0, 0); draw(); }
 
 $('play').onclick = () => play(!playing);
@@ -388,9 +441,10 @@ try {
   prepare();
   $('msg').hidden = true; $('foot').hidden = false;
   for (const b of beats) if (b.cap) { const m = document.createElement('i'); m.title = b.cap.text; m.style.left = `${b.at / total * 100}%`; $('marks').append(m); }
+  $('graph').firstChild.setAttribute('d', 'M0 100 L' + beats.map(b => `${(b.at / total * 1000).toFixed(1)} ${(100 - b.a.n / maxN * 96).toFixed(1)} L${((b.at + b.dur) / total * 1000).toFixed(1)} ${(100 - b.b.n / maxN * 96).toFixed(1)}`).join(' L') + ` L1000 ${(100 - beats.at(-1).b.n / maxN * 96).toFixed(1)} L1000 100Z`);
   theme(); new ResizeObserver(size).observe($('stage')); size();
   for (const b of beats) for (const f of b.fly) if (f.in) pic(f.k, 'small');
-  window.movie = { beats, seek, play, get total() { return total; }, get t() { return t; } };
+  window.movie = { beats, cues, get scale() { return movieScale; }, seek, play, get total() { return total; }, get t() { return t; } };
   sync(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) play(true);
 } catch (e) { console.error(e); $('msg').textContent = 'The cube history could not be loaded. Try refreshing the page.'; }
 </script>

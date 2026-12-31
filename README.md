@@ -21,7 +21,9 @@ GitHub pauses scheduled runs after 60 days with no commits in a repo. If that ha
 Everything is in `config.json`:
 
 - `cubeId`: which cube to read.
-- `moments`: the captions. Each one has a time (UTC), what happened (`text`) and the reason (`why`). The movie pauses long enough to read each one.
+- `seconds`: how long the movie runs. It stays this long as the history grows.
+- `moments`: the captions. Each one has a time (UTC), a headline (`text`) and a line under it (`why`). A caption stays up until the next one.
+- `notes`: the little label on a flying card: `in` when it joins, `in2` when it comes back, `out` when it leaves. Cards without a note get a fact, like how long they stayed.
 - `layouts`: which theme sits in which three colors. The first entry is the single wheel from when the cube had five themes. If a theme moves, add another entry with the date it moved, and the movie shows the move.
 - `tagsFrom` and `earlyTags`: the first cards had no tags for a few hours. The movie gives them the tags they got later, so the wheel moves from the start.
 - `themes`: names and icons. The key must match the tag on CubeCobra without its emoji.

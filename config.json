@@ -115,279 +115,592 @@
   },
   "moments": [
     {
-      "at": "2026-11-14T22:31:00Z",
+      "at": "2026-11-14T22:31:19Z",
       "text": "It starts with oil",
-      "why": "Twelve red cards are the first ones in."
+      "why": "Twelve red cards kick things off."
     },
     {
-      "at": "2026-11-14T22:33:00Z",
+      "at": "2026-11-14T22:33:12Z",
       "text": "Green gets energy",
-      "why": "Fifteen cards at once. Three don't last two minutes."
+      "why": "Fifteen go in. Three are gone in two minutes."
     },
     {
-      "at": "2026-11-14T22:40:00Z",
+      "at": "2026-11-14T22:40:26Z",
       "text": "Black gets -1/-1 counters",
-      "why": "Every theme here is a different kind of counter."
+      "why": "These are the mean ones."
     },
     {
-      "at": "2026-11-14T22:51:00Z",
+      "at": "2026-11-14T22:51:05Z",
       "text": "White gets Sagas",
-      "why": "Sagas count up their chapters with lore counters."
+      "why": "Story time."
     },
     {
-      "at": "2026-11-14T22:55:00Z",
+      "at": "2026-11-14T22:55:44Z",
       "text": "Blue gets time",
-      "why": "That makes five themes, one for each color."
+      "why": "Good things come to those who wait."
     },
     {
-      "at": "2026-11-14T22:59:00Z",
+      "at": "2026-11-14T22:59:31Z",
       "text": "Glue arrives",
-      "why": "Proliferate works with every counter, so these cards hold the themes together."
+      "why": "Proliferate makes every counter happy."
     },
     {
-      "at": "2026-11-14T23:05:00Z",
+      "at": "2026-11-14T23:05:42Z",
       "text": "The first gold cards",
-      "why": "Each one ties a theme to two colors."
+      "why": "Two colors, one card, no regrets yet."
     },
     {
-      "at": "2026-11-14T23:59:00Z",
+      "at": "2026-11-14T23:10:35Z",
+      "text": "The Scorpion God moves in",
+      "why": "He never leaves."
+    },
+    {
+      "at": "2026-11-14T23:17:29Z",
+      "text": "Garnet joins the Sagas",
+      "why": "She'll leave. She'll be back."
+    },
+    {
+      "at": "2026-11-14T23:22:30Z",
+      "text": "Alaundo the Seer: 13 minutes",
+      "why": "He didn't see that coming."
+    },
+    {
+      "at": "2026-11-14T23:59:30Z",
       "text": "Themes spread out",
-      "why": "Energy moves into blue and black. Oil moves into blue and green."
+      "why": "Energy goes blue and black. Oil goes blue and green."
     },
     {
-      "at": "2026-11-15T00:06:00Z",
-      "text": "The other themes spread too",
-      "why": "White and black get time. White and red get -1/-1."
+      "at": "2026-11-15T00:06:34Z",
+      "text": "Shrinking spreads too",
+      "why": "White and red get their own mean cards."
     },
     {
-      "at": "2026-11-15T00:28:00Z",
+      "at": "2026-11-15T00:13:54Z",
+      "text": "Time and Sagas branch out",
+      "why": "Black learns patience. Red learns to read."
+    },
+    {
+      "at": "2026-11-15T00:28:17Z",
       "text": "Artifacts join in",
-      "why": "Any deck can play them, whatever its colors."
+      "why": "They'll sit at anyone's table."
     },
     {
-      "at": "2026-11-15T00:39:00Z",
+      "at": "2026-11-15T00:38:38Z",
+      "text": "Ten new lands",
+      "why": "Each one peeks at your next card."
+    },
+    {
+      "at": "2026-11-15T00:39:21Z",
       "text": "180 cards",
-      "why": "The first full version, built in about two hours."
+      "why": "The first full cube, built in about two hours."
     },
     {
-      "at": "2026-11-15T01:48:00Z",
+      "at": "2026-11-15T01:48:40Z",
       "text": "The first upgrade",
-      "why": "Four little artifacts leave. Tekuthal makes every proliferate count twice."
+      "why": "Four little artifacts out, one giant Tekuthal in."
     },
     {
-      "at": "2026-12-28T17:20:00Z",
-      "text": "Six weeks later",
-      "why": "The cube comes back out."
+      "at": "2026-12-28T17:20:58Z",
+      "text": "Six weeks later…",
+      "why": "The stun counter finally comes off."
     },
     {
-      "at": "2026-12-28T20:02:00Z",
+      "at": "2026-12-28T20:02:08Z",
       "text": "Five themes become ten",
-      "why": "Charge, stun, quest, rad and keywords join. Now each theme gets three colors."
+      "why": "146 cards at once. Everybody gets three colors."
     },
     {
-      "at": "2026-12-28T21:34:00Z",
+      "at": "2026-12-28T21:34:10Z",
       "text": "The big cut: 329 to 240",
-      "why": "240 was the goal, and plain +1/+1 counter cards were on the way out."
+      "why": "89 cards pack their bags."
     },
     {
-      "at": "2026-12-29T16:34:00Z",
+      "at": "2026-12-29T16:34:13Z",
       "text": "Goodbye, Hungry Hungry Heifer",
-      "why": "She eats one of your counters every turn, or she leaves. She left."
+      "why": "She ate a counter every turn. Snack time is over."
     },
     {
-      "at": "2026-12-29T16:45:00Z",
-      "text": "More -1/-1 creatures try out",
-      "why": "Eleven cards come in. Four of them are gone within the hour."
+      "at": "2026-12-29T16:45:47Z",
+      "text": "-1/-1 tryouts",
+      "why": "Eleven hopefuls. Four are cut within the hour."
     },
     {
-      "at": "2026-12-29T17:40:00Z",
+      "at": "2026-12-29T17:26:16Z",
+      "text": "Bullseye misses",
+      "why": "He's one of nine cards out the door."
+    },
+    {
+      "at": "2026-12-29T17:40:17Z",
       "text": "The new themes fill in",
-      "why": "Rad, stun and keywords were still short on cards."
+      "why": "Rad, stun and keywords were hungry."
     },
     {
-      "at": "2026-12-29T18:04:00Z",
+      "at": "2026-12-29T17:51:26Z",
+      "text": "ED-E floats in",
+      "why": "He'll wander off, then come home. Good bot."
+    },
+    {
+      "at": "2026-12-29T17:56:30Z",
+      "text": "Shriekhorn arrives",
+      "why": "Keep an eye on this one."
+    },
+    {
+      "at": "2026-12-29T18:04:38Z",
       "text": "Signets for everyone",
-      "why": "With three-color themes, every deck needs help with its mana."
+      "why": "Three colors need a lot of help."
     },
     {
-      "at": "2026-12-29T18:13:00Z",
+      "at": "2026-12-29T18:13:57Z",
       "text": "One swap at a time",
-      "why": "From here, each swap is suggested first, then approved or turned down."
+      "why": "From here on, every change gets a yes or a no."
     },
     {
-      "at": "2026-12-29T18:33:00Z",
+      "at": "2026-12-29T18:24:53Z",
+      "text": "Five more signets",
+      "why": "Tato Farmer heads home to his crops."
+    },
+    {
+      "at": "2026-12-29T18:33:22Z",
       "text": "Four more Sagas",
-      "why": "Elspeth Conquers Death brings removal along with its chapters."
+      "why": "Elspeth conquers death. Casually."
     },
     {
-      "at": "2026-12-29T19:27:00Z",
+      "at": "2026-12-29T18:41:17Z",
+      "text": "Panharmonicon goes quiet",
+      "why": "Six in, six out."
+    },
+    {
+      "at": "2026-12-29T18:55:09Z",
+      "text": "Four Knocks",
+      "why": "Who's there? Extra cards."
+    },
+    {
+      "at": "2026-12-29T19:00:09Z",
+      "text": "Reiterating Bolt",
+      "why": "Worth saying twice. Worth saying twice."
+    },
+    {
+      "at": "2026-12-29T19:05:22Z",
+      "text": "Vulshok Factory opens",
+      "why": "It closes 15 hours later."
+    },
+    {
+      "at": "2026-12-29T19:22:38Z",
+      "text": "Five-Alarm Fire",
+      "why": "Brambleback Brute evacuates."
+    },
+    {
+      "at": "2026-12-29T19:27:53Z",
       "text": "Fable of the Mirror-Breaker",
-      "why": "A Saga strong enough to pull you into red."
+      "why": "The Saga everyone fights over."
     },
     {
-      "at": "2026-12-29T20:54:00Z",
+      "at": "2026-12-29T19:52:13Z",
+      "text": "Crack in Time",
+      "why": "Time Beetle falls right in."
+    },
+    {
+      "at": "2026-12-29T20:44:13Z",
+      "text": "Ichorplate Golem clocks in",
+      "why": "His shift is 21 minutes."
+    },
+    {
+      "at": "2026-12-29T20:54:39Z",
       "text": "Time gets its own mana",
-      "why": "Sol Talisman costs nothing. You just wait three turns for it."
+      "why": "Sol Talisman: pay one now, wait three turns."
     },
     {
-      "at": "2026-12-29T21:48:00Z",
+      "at": "2026-12-29T21:05:14Z",
+      "text": "Kes is back",
+      "why": "The golem's shift is over."
+    },
+    {
+      "at": "2026-12-29T21:18:31Z",
+      "text": "Satsuki joins the Sagas",
+      "why": "She reads everyone an extra chapter."
+    },
+    {
+      "at": "2026-12-29T21:26:16Z",
+      "text": "Overlord of the Mistmoors",
+      "why": "Calciderm vanishes after 32 minutes."
+    },
+    {
+      "at": "2026-12-29T21:44:01Z",
+      "text": "Goodbye, Rapier Wit",
+      "why": "We're fresh out of wit."
+    },
+    {
+      "at": "2026-12-29T21:48:16Z",
       "text": "Shriekhorn is out",
-      "why": "Remember this one. It comes back."
+      "why": "Don't stop watching it."
     },
     {
-      "at": "2026-12-29T22:56:00Z",
+      "at": "2026-12-29T22:03:10Z",
+      "text": "ED-E wanders off",
+      "why": "We knew this would happen."
+    },
+    {
+      "at": "2026-12-29T22:20:53Z",
+      "text": "History repeats itself",
+      "why": "History of Benalia is back."
+    },
+    {
+      "at": "2026-12-29T22:56:22Z",
       "text": "Arwen joins keywords",
-      "why": "She passes out lifelink counters."
+      "why": "She hands out lifelink like candy."
     },
     {
-      "at": "2026-12-30T07:08:00Z",
-      "text": "Thorna and Twigtooth lead -1/-1",
-      "why": "Kelsien, the Plague steps down."
+      "at": "2026-12-30T07:08:28Z",
+      "text": "Thorna and Twigtooth take over",
+      "why": "Kelsien steps down as the -1/-1 leader."
     },
     {
-      "at": "2026-12-30T07:13:00Z",
+      "at": "2026-12-30T07:13:14Z",
       "text": "Falco Spara leads stun",
-      "why": "Kros, Defense Contractor steps down."
+      "why": "Enjoy it, Falco. You have three hours."
     },
     {
-      "at": "2026-12-30T08:08:00Z",
+      "at": "2026-12-30T08:07:12Z",
+      "text": "Five basic lands",
+      "why": "Just one of each. For now."
+    },
+    {
+      "at": "2026-12-30T08:08:20Z",
       "text": "It becomes a desert cube",
-      "why": "There's no box of basic lands. If you want lands, you draft them."
+      "why": "75 more basics. Want lands? Draft them."
     },
     {
       "at": "2026-12-30T08:11:00Z",
       "text": "Ten talismans",
-      "why": "Every color pair gets one, right beside its signet."
+      "why": "One per pair, right next to its signet."
     },
     {
-      "at": "2026-12-30T08:46:00Z",
+      "at": "2026-12-30T08:37:15Z",
+      "text": "Moira Brown opens shop",
+      "why": "She wrote the book on quests."
+    },
+    {
+      "at": "2026-12-30T08:43:06Z",
+      "text": "Garnet is back",
+      "why": "Told you."
+    },
+    {
+      "at": "2026-12-30T08:46:40Z",
       "text": "Quest and energy trade colors",
-      "why": "Quest goes to Jeskai and energy goes to Grixis, so black's quest cards leave."
+      "why": "Quest goes Jeskai. Energy goes Grixis."
     },
     {
-      "at": "2026-12-30T08:54:00Z",
+      "at": "2026-12-30T08:54:43Z",
       "text": "Me, the Immortal leads oil",
-      "why": "The Swarmlord steps down."
+      "why": "The Swarmlord is out. Me is in."
     },
     {
-      "at": "2026-12-30T08:56:00Z",
+      "at": "2026-12-30T08:56:09Z",
       "text": "Kilo leads quest",
-      "why": "Satya made energy, and Jeskai isn't the energy team anymore."
+      "why": "Satya made energy, and energy just moved out."
     },
     {
-      "at": "2026-12-30T09:02:00Z",
+      "at": "2026-12-30T09:02:27Z",
       "text": "Old friends return",
-      "why": "Grixis needs black energy cards. Five that were cut on December 28 come back."
+      "why": "Five cards cut on December 28 get a second life."
     },
     {
-      "at": "2026-12-30T09:06:00Z",
+      "at": "2026-12-30T09:06:18Z",
       "text": "White energy says goodbye",
-      "why": "It has no home now. Demon of Dark Schemes lasted four minutes."
+      "why": "Demon of Dark Schemes lasts four minutes. Bad scheme."
     },
     {
-      "at": "2026-12-30T09:12:00Z",
+      "at": "2026-12-30T09:12:08Z",
       "text": "Better over than short",
-      "why": "The plan: add plenty now, and cut later."
+      "why": "Thirteen in, cut later. Tato Farmer is back!"
     },
     {
-      "at": "2026-12-30T09:31:00Z",
+      "at": "2026-12-30T09:31:03Z",
       "text": "360 cards",
-      "why": "Four players take 60 each, so every draft leaves 120 cards behind."
+      "why": "Double the first version."
     },
     {
-      "at": "2026-12-30T09:47:00Z",
+      "at": "2026-12-30T09:36:44Z",
+      "text": "Decimator Beetle: six minutes",
+      "why": "It got decimated."
+    },
+    {
+      "at": "2026-12-30T09:47:54Z",
       "text": "A big dose of glue",
-      "why": "These cards fit any theme, so no draft gets stuck."
+      "why": "Ten cards that get along with everyone."
     },
     {
-      "at": "2026-12-30T10:00:00Z",
+      "at": "2026-12-30T10:00:38Z",
       "text": "Help for stun",
-      "why": "Stun and quest had fallen behind the other themes."
+      "why": "Fear of Sleep Paralysis. Nobody move."
     },
     {
-      "at": "2026-12-30T10:07:00Z",
+      "at": "2026-12-30T10:07:17Z",
       "text": "Paying you for variety",
-      "why": "Storm of Forms and Bribe Taker get better with each kind of counter you have."
+      "why": "Bribe Taker wants one of each counter."
     },
     {
-      "at": "2026-12-30T10:14:00Z",
+      "at": "2026-12-30T10:14:16Z",
       "text": "Tidus leads stun",
-      "why": "Falco Spara's turn is over after three hours."
+      "why": "Falco's three hours are up."
     },
     {
-      "at": "2026-12-30T10:24:00Z",
+      "at": "2026-12-30T10:24:48Z",
       "text": "Two hatchlings leave",
-      "why": "They were in the wrong colors for Mardu, so they threw off the -1/-1 count."
+      "why": "Wrong colors for this nest."
     },
     {
-      "at": "2026-12-30T10:29:00Z",
+      "at": "2026-12-30T10:29:58Z",
       "text": "One hatchling returns",
-      "why": "Belligerent Hatchling fits Mardu's colors, so it gets another chance."
+      "why": "And it's belligerent about it."
     },
     {
-      "at": "2026-12-30T10:32:00Z",
+      "at": "2026-12-30T10:32:37Z",
       "text": "The original dual lands",
-      "why": "They come in untapped and cost no life."
+      "why": "Two colors, untapped, no life lost."
     },
     {
-      "at": "2026-12-30T10:33:00Z",
+      "at": "2026-12-30T10:33:43Z",
       "text": "The shock lands leave",
-      "why": "The talismans go with them, by mistake."
+      "why": "The talismans go too. Oops."
     },
     {
-      "at": "2026-12-30T10:35:00Z",
+      "at": "2026-12-30T10:35:19Z",
       "text": "The talismans are back",
-      "why": "Keeping signets and talismans gives every pair two ways to fix its mana."
+      "why": "Nobody saw anything."
     },
     {
-      "at": "2026-12-30T10:40:00Z",
-      "text": "Vulturous Zombie gets a try",
-      "why": "It grows every time a card hits an opponent's graveyard."
+      "at": "2026-12-30T10:40:33Z",
+      "text": "Vulturous Zombie",
+      "why": "It fattens up on their graveyards."
     },
     {
-      "at": "2026-12-30T10:42:00Z",
+      "at": "2026-12-30T10:42:12Z",
       "text": "Two minutes later",
-      "why": "That vulture was too scary. Host of the Hereafter takes the spot."
+      "why": "Too scary. Host of the Hereafter takes the seat."
     },
     {
-      "at": "2026-12-30T10:51:00Z",
+      "at": "2026-12-30T10:51:26Z",
       "text": "Trimming -1/-1",
-      "why": "It had grown past the other themes, so five cards go."
+      "why": "It outgrew the other themes, so five leave."
     },
     {
-      "at": "2026-12-30T11:02:00Z",
+      "at": "2026-12-30T11:02:33Z",
       "text": "Filling two gaps",
-      "why": "Red needed glue. Gift of the Viper covers stun, keywords and removal."
+      "why": "Red gets glue. Stun gets a snake."
     },
     {
-      "at": "2026-12-30T11:08:00Z",
+      "at": "2026-12-30T11:08:16Z",
       "text": "An infinite combo",
-      "why": "All Will Be One goes infinite with Quest for Pure Flame. Both get to stay."
+      "why": "All Will Be One plus Quest for Pure Flame. It stays."
     },
     {
-      "at": "2026-12-30T11:22:00Z",
+      "at": "2026-12-30T11:22:57Z",
       "text": "Two-color decks count too",
-      "why": "The goal: ten cards for every theme that a color pair can play."
+      "why": "Ten cards per theme for every color pair."
     },
     {
-      "at": "2026-12-30T11:53:00Z",
+      "at": "2026-12-30T11:53:14Z",
       "text": "Charge catches up",
-      "why": "It was the smallest theme at 15. Five new cards help, and Shriekhorn is back."
+      "why": "And Shriekhorn is back! You kept watching, right?"
     },
     {
-      "at": "2026-12-30T11:57:00Z",
+      "at": "2026-12-30T11:57:23Z",
       "text": "Goodbye, Iron Apprentice",
-      "why": "It only brought +1/+1 counters. That's 360 again."
+      "why": "He only knew +1/+1. That's 360 again."
     },
     {
-      "at": "2026-12-30T14:03:00Z",
+      "at": "2026-12-30T14:03:53Z",
       "text": "Evening things out",
-      "why": "The goal is 19 cards in every theme."
+      "why": "The goal: 19 cards in every theme."
     },
     {
-      "at": "2026-12-30T14:16:00Z",
+      "at": "2026-12-30T14:16:57Z",
       "text": "Midnight Clock strikes",
-      "why": "It takes over for Tekuthal, and all ten themes now have 19 cards."
+      "why": "Ten themes, 19 each. Done. For now."
     }
-  ]
+  ],
+  "seconds": 312,
+  "icons": {
+    "glue": [
+      "Glue",
+      "🍼"
+    ]
+  },
+  "notes": {
+    "Hungry Hungry Heifer": {
+      "out": "Burp."
+    },
+    "Garnet, Princess of Alexandria": {
+      "in2": "Told you"
+    },
+    "Alaundo the Seer": {
+      "out": "Didn't see it"
+    },
+    "Moonshadow": {
+      "in2": "Rises again"
+    },
+    "The Scorpion God": {
+      "in": "Forever home"
+    },
+    "Tekuthal, Inquiry Dominus": {
+      "in": "Glue, doubled",
+      "out": "Time's up"
+    },
+    "Midnight Clock": {
+      "in": "Bong."
+    },
+    "Peace in Our Time": {
+      "in": "Not for long"
+    },
+    "Shriekhorn": {
+      "in": "Watch me",
+      "out": "I'll be back",
+      "in2": "I'm back!"
+    },
+    "ED-E, Lonesome Eyebot": {
+      "in": "Beep",
+      "out": "Sad beep",
+      "in2": "Happy beep"
+    },
+    "Tato Farmer": {
+      "out": "Off to farm",
+      "in2": "Fresh tatos!"
+    },
+    "Panharmonicon": {
+      "out": "*silence*"
+    },
+    "Five-Alarm Fire": {
+      "in": "Too hot"
+    },
+    "Brambleback Brute": {
+      "out": "Too hot!"
+    },
+    "Fable of the Mirror-Breaker": {
+      "in": "Pick me first"
+    },
+    "Calciderm": {
+      "out": "32 min. Poof"
+    },
+    "Ichorplate Golem": {
+      "in": "Clocking in",
+      "out": "Clocking out"
+    },
+    "Rapier Wit": {
+      "out": "No comeback"
+    },
+    "History of Benalia": {
+      "out": "It's history",
+      "in2": "Repeats itself"
+    },
+    "Falco Spara, Pactweaver": {
+      "in": "I'm the captain"
+    },
+    "Kelsien, the Plague": {
+      "out": "Cured"
+    },
+    "The Swarmlord": {
+      "out": "Swarm's over"
+    },
+    "Me, the Immortal": {
+      "in": "It's a me"
+    },
+    "Kilo, Apogee Mind": {
+      "in": "Tap, tap, tap"
+    },
+    "Satya, Aetherflux Genius": {
+      "out": "Out of power"
+    },
+    "Moira Brown, Guide Author": {
+      "in": "Free book!"
+    },
+    "Vulturous Zombie": {
+      "in": "Feed me",
+      "out": "2 min. Shoo"
+    },
+    "Host of the Hereafter": {
+      "in": "Have a seat"
+    },
+    "Shrewd Hatchling": {
+      "out": "Wrong nest"
+    },
+    "Noxious Hatchling": {
+      "in2": "Try again?",
+      "out": "Wrong nest"
+    },
+    "Belligerent Hatchling": {
+      "in2": "MOVE."
+    },
+    "Iron Apprentice": {
+      "out": "You're fired"
+    },
+    "Coalition Relic": {
+      "out": "Broken up"
+    },
+    "Decimator Beetle": {
+      "out": "6 min. Squish"
+    },
+    "Tidus, Yuna's Guardian": {
+      "in": "HA HA HA"
+    },
+    "All Will Be One": {
+      "in": "Infinite, half 1"
+    },
+    "Village Pillagers": {
+      "in": "Glue with teeth"
+    },
+    "Bristlebane Battler": {
+      "out": "Lost the battle"
+    },
+    "Fear of Sleep Paralysis": {
+      "in": "Can't move"
+    },
+    "Four Knocks": {
+      "in": "Knock knock"
+    },
+    "Vulshok Factory": {
+      "in": "Now hiring",
+      "out": "Closed"
+    },
+    "Overlord of the Mistmoors": {
+      "in": "Asleep for now"
+    },
+    "Arwen, Mortal Queen": {
+      "in": "Take some life"
+    },
+    "Sol Talisman": {
+      "in": "In 3 turns"
+    },
+    "Barbara Wright": {
+      "out": "Class dismissed"
+    },
+    "Quest for the Gravelord": {
+      "out": "Quest failed"
+    },
+    "Bribe Taker": {
+      "in": "One of each"
+    },
+    "Mechanized Ninja Cavalry": {
+      "out": "*vanishes*"
+    },
+    "Gift of the Viper": {
+      "in": "Hiss"
+    },
+    "Thorna and Twigtooth": {
+      "in": "Our turn"
+    },
+    "Kros, Defense Contractor": {
+      "out": "Contract's up"
+    },
+    "Lethal Sting": {
+      "out": "Ouch"
+    },
+    "Robot Domination": {
+      "in": "Soon",
+      "out": "Not today"
+    },
+    "Magmaroth": {
+      "out": "Cooled off"
+    }
+  }
 }
